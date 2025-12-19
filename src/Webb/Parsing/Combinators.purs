@@ -1,4 +1,13 @@
-module Webb.Parsing.Combinators where
+module Webb.Parsing.Combinators
+  ( alts
+  , longest
+  , mix
+  , mix1
+  , reduce
+  , reject
+  , succeeds
+  )
+  where
 
 import Parsing
 import Parsing.Combinators.Array

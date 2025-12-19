@@ -1,4 +1,15 @@
-module Webb.Parsing.String where
+module Webb.Parsing.String
+  ( alphaChar
+  , anyCase
+  , fromChars
+  , letterChar
+  , lowerCase
+  , lowerChar
+  , numChar
+  , upperCase
+  , upperChar
+  )
+  where
 
 import Parsing
 import Prelude

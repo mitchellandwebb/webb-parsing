@@ -1,4 +1,10 @@
-module Webb.Parsing where
+module Webb.Parsing
+  ( column
+  , filePosition
+  , index
+  , line
+  )
+  where
 
 import Prelude
 import Parsing
