@@ -6,8 +6,10 @@ import Prelude
 
 import Control.Alt ((<|>))
 import Control.Monad.Error.Class (catchError)
+import Control.Monad.Error.Class as Err
 import Data.Array as A
 import Data.Array.NonEmpty (NonEmptyArray)
+import Data.Either (isRight)
 import Data.Foldable (class Foldable, foldl)
 import Data.Maybe (Maybe(..))
 import Data.Traversable (sequence)
@@ -90,3 +92,18 @@ mix arr = do many $ alts arr
 -- Mix the given items as alternatives, and fetch at least one of them.
 mix1 :: forall m s a. Array (ParserT s m a) -> ParserT s m (NonEmptyArray a)
 mix1 arr = do many1 $ alts arr
+
+-- Attempts the given parser, and returns whether it _would_ have suceeded.
+succeeds :: forall m s a. ParserT s m a -> ParserT s m Boolean
+succeeds prog = do
+  e <- Err.try do lookAhead prog
+  pure $ isRight e
+  
+-- Try the parse, but reject it if it equals the result.
+reject :: forall m s a. Show a => Eq a => a -> ParserT s m a -> ParserT s m a
+reject a prog = try do
+  res <- prog
+  if res == a then do
+    fail $ "Rejected parse: " <> show a
+  else do
+    pure res
