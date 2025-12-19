@@ -45,7 +45,9 @@ reduce f coll = liftEffect do
   forceMaybe' "Could not reduce. Collection was empty." mresult
   where 
   combine :: Maybe a -> a -> Maybe a
-  combine macc a = f a <$> macc
+  combine macc a = case macc of
+    Nothing -> Just a
+    Just acc -> Just (f a acc)
   
 type Pair s m a = (ParserT s m a) /\ Int
   
