@@ -18,7 +18,6 @@ import Parsing.String.Basic as PB
 
 type Parser m = ParserT String m
 
-
 -- Parse the string with any case for its characters.
 anyCase :: forall m. String -> Parser m String
 anyCase str = try do
@@ -51,6 +50,16 @@ letterChar :: forall m. Parser m String
 letterChar = try do
   char <- PB.letter
   pure $ fromChars [char]
+  
+upperChar :: forall m. Parser m String
+upperChar = do
+  char <- PB.upper
+  pure $ fromChars [ char ]
+
+lowerChar :: forall m. Parser m String
+lowerChar = do
+  char <- PB.lower
+  pure $ fromChars [ char ]
   
 alphaChar :: forall m. Parser m String
 alphaChar = letterChar
