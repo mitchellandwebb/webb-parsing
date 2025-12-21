@@ -6,6 +6,7 @@ module Webb.Parsing.Combinators
   , reduce
   , reject
   , succeeds
+  , within, strip
   )
   where
 
@@ -118,3 +119,24 @@ reject a prog = try do
     fail $ "Rejected parse: " <> show a
   else do
     pure res
+    
+-- Require the prog to be between the two delimiters, but ignores the two delimiiters.
+within :: forall m s a b c. ParserT s m a -> ParserT s m b -> ParserT s m c -> ParserT s m c
+within a1 a2 prog = try do
+  void a1 
+  result <- prog
+  void a2
+  pure result 
+
+-- Optionally strips the outer delims before matching the prog
+strip :: forall m s a b c. ParserT s m a -> ParserT s m b -> ParserT s m c -> ParserT s m c
+strip a1 a2 prog = do
+  alts
+    [ do
+        void a1
+        result <- strip a1 a2 prog
+        void a2
+        pure result
+    , do 
+        prog
+    ]
