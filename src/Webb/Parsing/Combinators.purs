@@ -1,12 +1,6 @@
 module Webb.Parsing.Combinators
-  ( alts
-  , longest
-  , mix
-  , mix1
-  , reduce
-  , reject
-  , succeeds
-  , within, strip
+  ( alts , longest , mix , mix1 , reduce , reject , succeeds
+  , within, strip, whenNext
   )
   where
 
@@ -130,7 +124,7 @@ within a1 a2 prog = try do
 
 -- Optionally strips the outer delims before matching the prog
 strip :: forall m s a b c. ParserT s m a -> ParserT s m b -> ParserT s m c -> ParserT s m c
-strip a1 a2 prog = do
+strip a1 a2 prog = try do
   alts
     [ do
         void a1
@@ -140,3 +134,9 @@ strip a1 a2 prog = do
     , do 
         prog
     ]
+    
+-- Uses the parser if the next character matches.
+whenNext :: forall m s a b. ParserT s m a -> ParserT s m b -> ParserT s m b
+whenNext a prog = try do
+  void $ lookAhead a
+  prog
